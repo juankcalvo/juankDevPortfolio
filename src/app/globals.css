@@ -65,6 +65,7 @@ article .stack { grid-area: 2 / 2; }
   .form { position: static; height: 40svh; padding-top: 60px; }
   .hero { justify-content: flex-start; gap: 14px; min-height: 0; padding: 12px 0 32px; }
   .links { gap: 0 24px; }
+  article[data-current] { border-color: var(--line); }
   article { grid-template-columns: minmax(0, 1fr) 60px; grid-template-rows: none; gap: 0 20px; padding: 12px 0; }
   article h3 { align-self: end; }
   article .quiet { align-self: start; }
