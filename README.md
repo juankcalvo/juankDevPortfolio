@@ -3,7 +3,7 @@
 Next.js 16, React 19 y CSS sin librerías de interfaz. Inglés en `/`, español en `/es`.
 
 - **Textos:** `src/lib/content.ts` (los dos idiomas).
-- **Forma de puntos que cambia con cada proyecto:** `src/components/form.tsx`.
+- **Forma de puntos que cambia con cada proyecto (WebGL):** `src/components/form.tsx`.
 - **Estilos:** `src/app/globals.css`.
 - **CV descargables:** `public/`.
 
