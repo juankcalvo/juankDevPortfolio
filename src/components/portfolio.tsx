@@ -1,6 +1,7 @@
 import { Form } from "@/components/form";
 import { Header } from "@/components/header";
 import { MotionToggle } from "@/components/motion";
+import { Jobs, Projects, Terms } from "@/components/rows";
 import { contact, content, type Lang } from "@/lib/content";
 
 export function Portfolio({ lang }: { lang: Lang }) {
@@ -31,44 +32,18 @@ export function Portfolio({ lang }: { lang: Lang }) {
             </section>
             <section id="work">
               <h2>{t.work.heading}</h2>
-              {t.work.items.map((item) => (
-                <article key={item.name} data-shape={item.shape}>
-                  <h3>{item.name}</h3>
-                  <p className="quiet">{item.role}</p>
-                  <canvas aria-hidden="true" />
-                  <p className="body">{item.body}</p>
-                  <p className="quiet stack">{item.stack}</p>
-                  {item.sites && <p className="sites">{item.sites.map((site) => <a key={site} href={`https://${site}`}>{site}</a>)}</p>}
-                </article>
-              ))}
+              <Projects items={t.work.items} />
             </section>
           </div>
         </div>
 
         <div className="pair">
           <section id="experience">
-            {[{ heading: t.experience.heading, items: t.experience.items }, { heading: t.experience.studies, items: t.experience.study }].map(({ heading, items }) => (
-              <div key={heading}>
-                <h2>{heading}</h2>
-                <ol>
-                  {items.map((job) => (
-                    <li key={job.where}>
-                      <h3>{job.where}</h3>
-                      <time>{job.when}</time>
-                      <p className="quiet">{job.role}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
+            <Jobs heading={t.experience.heading} items={t.experience.items} />
+            <Jobs heading={t.experience.studies} items={t.experience.study} />
           </section>
           <section>
-            <h2>{t.about.heading}</h2>
-            <dl>
-              {t.about.items.map(([name, list]) => (
-                <div key={name}><dt>{name}</dt><dd>{list}</dd></div>
-              ))}
-            </dl>
+            <Terms heading={t.about.heading} items={t.about.items} />
           </section>
         </div>
 

@@ -59,13 +59,6 @@ article .stack { grid-area: 2 / 2; }
 .pair dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 2px 24px; padding: 13px 0; border-top: 1px solid var(--line); }
 .pair dd { color: var(--soft); font-size: 15px; line-height: 1.6; }
 
-.services { max-width: 1180px; padding: clamp(120px, 15vw, 190px) var(--side) 72px; }
-.intro { display: grid; gap: 16px; max-width: 34em; }
-.intro a { background-size: 100% 1px; }
-.services section { padding-top: clamp(48px, 6vw, 80px); }
-.services dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 2px 32px; padding: 14px 0; border-top: 1px solid var(--line); }
-.services dd { color: var(--soft); font-size: 16px; }
-
 .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 6vw; align-items: end; padding: clamp(72px, 9vw, 136px) var(--side) 48px; }
 .contact h2 { padding: 0; font-size: clamp(48px, 6.4vw, 100px); }
 .contact p { color: var(--soft); }
@@ -84,7 +77,6 @@ article .stack { grid-area: 2 / 2; }
   article .stack { grid-area: 4 / 1 / auto / -1; margin-top: 2px; }
   .sites { grid-area: 5 / 1 / auto / -1; }
   .pair, .contact { grid-template-columns: minmax(0, 1fr); }
-  .services dl > div { grid-template-columns: minmax(0, 1fr); }
   .pair dl > div { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
 }
 @media (max-width: 480px) {
