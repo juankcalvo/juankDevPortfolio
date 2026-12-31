@@ -36,7 +36,7 @@ const en = {
   experience: {
     heading: "Experience",
     items: [
-      { when: "2025 – present", where: "Aistraen", role: "AI and full-stack engineer, co-founder" },
+      { when: "2025 – present", where: "Aistraen", role: "AI and full-stack engineer, co-founder. Commercial partner of Facel" },
       { when: "2024 – 2026", where: "Mayoreo del Istmo", role: "Full-stack developer, freelance" },
       { when: "2024", where: "CREDID.NET", role: "Software engineer. 10+ automations and web scrapers that cut data collection from hours to minutes" },
       { when: "2023", where: "Asociación Roblealto", role: "Full-stack developer, volunteer. Inventory for a children’s nonprofit, in ASP.NET Core and SQL Server" },
@@ -129,7 +129,7 @@ const es: Content = {
   experience: {
     heading: "Experiencia",
     items: [
-      { when: "2025 – actualidad", where: "Aistraen", role: "Ingeniero de IA y full-stack, cofundador" },
+      { when: "2025 – actualidad", where: "Aistraen", role: "Ingeniero de IA y full-stack, cofundador. Empresa aliada comercial de Facel" },
       { when: "2024 – 2026", where: "Mayoreo del Istmo", role: "Desarrollador full-stack, freelance" },
       { when: "2024", where: "CREDID.NET", role: "Ingeniero de software. Más de 10 automatizaciones y extractores web que redujeron la recolección de datos de horas a minutos" },
       { when: "2023", where: "Asociación Roblealto", role: "Desarrollador full-stack, voluntario. Inventario para una organización infantil, en ASP.NET Core y SQL Server" },
