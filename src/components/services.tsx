@@ -1,8 +1,8 @@
-import { Header } from "@/components/header";
+import { Header, paths } from "@/components/header";
 import { contact, content, type Lang } from "@/lib/content";
 
 export function Services({ lang }: { lang: Lang }) {
-  const t = content[lang].services;
+  const { services: t, nav, cv } = content[lang];
   return (
     <>
       <Header lang={lang} page="services" />
@@ -12,6 +12,8 @@ export function Services({ lang }: { lang: Lang }) {
           <p>{t.line}</p>
           <ul className="links">
             <li><a href={contact.whatsapp}>{t.ask}</a></li>
+            <li><a href={`${paths.home[lang]}#experience`}>{nav.experience}</a></li>
+            <li><a href={cv.href} download>{cv.label}</a></li>
           </ul>
         </div>
         {[{ heading: t.heading, rows: t.items }, { heading: t.how, rows: t.steps }].map(({ heading, rows }) => (
