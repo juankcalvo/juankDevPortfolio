@@ -79,6 +79,11 @@ const en = {
       ["Hours to minutes", "Collecting data at CREDID.NET"],
       ["15+ events", "With digital access control"],
     ],
+    monthly: "In the monthly service",
+    scope: [
+      ["Included", "Support and simple systems: forms, records, reports and small automations."],
+      ["Quoted separately", "Larger systems, such as a point of sale, payroll or an app. The price is agreed first."],
+    ],
     start: "How it starts",
     steps: [
       ["1. A call", "You explain what is not working."],
@@ -160,6 +165,11 @@ const es: Content = {
       ["24/7", "Clientes de Facel atendidos con IA"],
       ["De horas a minutos", "Recolección de datos en CREDID.NET"],
       ["+15 eventos", "Con control de acceso digital"],
+    ],
+    monthly: "En el servicio mensual",
+    scope: [
+      ["Incluido", "Soporte y sistemas sencillos: formularios, registros, reportes y automatizaciones pequeñas."],
+      ["Se cotiza aparte", "Sistemas más elaborados, como un punto de venta, una planilla o una app. El precio se acuerda antes."],
     ],
     start: "Cómo empieza",
     steps: [

@@ -4,9 +4,9 @@ import { Header, paths } from "@/components/header";
 import { MotionToggle } from "@/components/motion";
 import { contact, content, type Lang } from "@/lib/content";
 
-function Three({ heading, items }: { heading: string; items: string[][] }) {
+function Columns({ heading, items }: { heading: string; items: string[][] }) {
   return (
-    <section className="three">
+    <section className="columns">
       <h2>{heading}</h2>
       <dl>{items.map(([name, body]) => <div key={name}><dt>{name}</dt><dd>{body}</dd></div>)}</dl>
     </section>
@@ -40,8 +40,9 @@ export function Services({ lang }: { lang: Lang }) {
             </section>
           </div>
         </div>
-        <Three heading={t.results} items={t.proof} />
-        <Three heading={t.start} items={t.steps} />
+        <Columns heading={t.results} items={t.proof} />
+        <Columns heading={t.monthly} items={t.scope} />
+        <Columns heading={t.start} items={t.steps} />
         <section className="contact" id="contact">
           <h2>{t.closing}</h2>
           <div>
