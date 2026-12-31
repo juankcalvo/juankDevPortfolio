@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
+import { paths } from "@/components/header";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = { en: SITE_URL, es: `${SITE_URL}/es` };
-  return [
-    { url: languages.en, alternates: { languages } },
-    { url: languages.es, alternates: { languages } },
-  ];
+  return Object.values(paths).flatMap(({ en, es }) => {
+    const languages = { en: new URL(en, SITE_URL).href, es: new URL(es, SITE_URL).href };
+    return Object.values(languages).map((url) => ({ url, alternates: { languages } }));
+  });
 }

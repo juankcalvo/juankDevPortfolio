@@ -1,10 +1,10 @@
 import { Form } from "@/components/form";
+import { Header } from "@/components/header";
 import { MotionToggle } from "@/components/motion";
 import { contact, content, type Lang } from "@/lib/content";
 
 export function Portfolio({ lang }: { lang: Lang }) {
   const t = content[lang];
-  const otherLang = lang === "en" ? "es" : "en";
   const links = (
     <ul className="links">
       <li><a href={t.cv.href} download>{t.cv.label}</a></li>
@@ -17,16 +17,7 @@ export function Portfolio({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <a className="skip" href="#main">{t.nav.skip}</a>
-      <header>
-        <a href="#main">J. C. Calvo</a>
-        <nav>
-          <a href="#work">{t.nav.work}</a>
-          <a href="#experience">{t.nav.experience}</a>
-          <a href="#contact">{t.nav.contact}</a>
-          <a href={lang === "en" ? "/es" : "/"} lang={otherLang} hrefLang={otherLang} aria-label={t.nav.otherLabel}>{t.nav.other}</a>
-        </nav>
-      </header>
+      <Header lang={lang} page="home" />
 
       <main id="main">
         <div className="gallery">
