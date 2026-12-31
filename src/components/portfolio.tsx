@@ -47,6 +47,7 @@ export function Portfolio({ lang }: { lang: Lang }) {
                   <canvas aria-hidden="true" />
                   <p className="body">{item.body}</p>
                   <p className="quiet stack">{item.stack}</p>
+                  {item.sites && <p className="sites">{item.sites.map((site) => <a key={site} href={`https://${site}`}>{site}</a>)}</p>}
                 </article>
               ))}
             </section>

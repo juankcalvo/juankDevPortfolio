@@ -1,7 +1,7 @@
 export type Lang = "en" | "es";
 /** Each project has its own form; see src/components/form.tsx. */
 export type Shape = "sphere" | "ring" | "plates" | "trio" | "sheet" | "arch" | "hourglass" | "strands" | "knot";
-type Project = { shape: Shape; name: string; role: string; body: string; stack: string };
+type Project = { shape: Shape; name: string; role: string; body: string; stack: string; sites?: string[] };
 
 export const contact = {
   /** Set NEXT_PUBLIC_CONTACT_EMAIL in Vercel. Without it, the email link is hidden. */
@@ -24,7 +24,7 @@ const en = {
     heading: "Projects",
     items: [
       { shape: "ring", name: "Assistant for Facel", role: "Aistraen team", body: "Answers customers with AI, day and night. Most of the staff who replied to messages could move to other work.", stack: "AI customer support" },
-      { shape: "plates", name: "Orbexa", role: "Lead developer", body: "Restaurant platform: management, point of sale, kitchen and one API with 550+ documented operations.", stack: "Next.js, Fastify, PostgreSQL" },
+      { shape: "plates", name: "Orbexa", role: "Lead developer", body: "Restaurant platform: management, point of sale, kitchen and one API with 550+ documented operations.", stack: "Next.js, Fastify, PostgreSQL", sites: ["orbexa.studio", "pos.orbexa.studio"] },
       { shape: "trio", name: "Real-estate CRM", role: "Lead developer", body: "CRM and public listings for many agencies. The database itself keeps each one’s data apart.", stack: "NestJS, Next.js, PostgreSQL row-level security" },
       { shape: "sheet", name: "ContaOS", role: "Creator", body: "Turns invoices into journal entries. AI reads, fixed rules decide, and any doubtful amount goes to a person.", stack: "Python, LangGraph" },
       { shape: "arch", name: "Event access", role: "Design, build and deployment", body: "PDF tickets and QR scanning from any phone, in place of a printed list at the door.", stack: "Angular, Node.js, PostgreSQL, AWS" },
@@ -78,7 +78,7 @@ const es: Content = {
     heading: "Proyectos",
     items: [
       { shape: "ring", name: "Asistente para Facel", role: "Equipo de Aistraen", body: "Atiende a los clientes con IA, de día y de noche. La mayoría del personal que contestaba mensajes pudo pasar a otras tareas.", stack: "Atención al cliente con IA" },
-      { shape: "plates", name: "Orbexa", role: "Desarrollador principal", body: "Plataforma para restaurantes: gestión, punto de venta, cocina y una API con más de 550 operaciones.", stack: "Next.js, Fastify, PostgreSQL" },
+      { shape: "plates", name: "Orbexa", role: "Desarrollador principal", body: "Plataforma para restaurantes: gestión, punto de venta, cocina y una API con más de 550 operaciones.", stack: "Next.js, Fastify, PostgreSQL", sites: ["orbexa.studio", "pos.orbexa.studio"] },
       { shape: "trio", name: "CRM inmobiliario", role: "Desarrollador principal", body: "CRM y sitio de propiedades para varias inmobiliarias. La propia base de datos separa los datos de cada una.", stack: "NestJS, Next.js, seguridad por filas de PostgreSQL" },
       { shape: "sheet", name: "ContaOS", role: "Creador", body: "Convierte facturas en asientos contables. La IA lee, reglas fijas deciden y todo monto dudoso pasa a una persona.", stack: "Python, LangGraph" },
       { shape: "arch", name: "Acceso a eventos", role: "Diseño, desarrollo y despliegue", body: "Entradas en PDF y lectura de QR desde cualquier teléfono, en lugar de una lista impresa en la puerta.", stack: "Angular, Node.js, PostgreSQL, AWS" },
