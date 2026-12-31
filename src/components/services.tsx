@@ -1,50 +1,53 @@
+import Link from "next/link";
 import { Form } from "@/components/form";
-import { Header } from "@/components/header";
+import { Header, paths } from "@/components/header";
 import { MotionToggle } from "@/components/motion";
-import { Jobs, Projects, Terms } from "@/components/rows";
 import { contact, content, type Lang } from "@/lib/content";
 
-export function Services({ lang }: { lang: Lang }) {
-  const { services: t, experience, motion, cv } = content[lang];
-  const links = (
-    <ul className="links">
-      <li><a href={contact.whatsapp}>{t.ask}</a></li>
-      <li><a href={cv.href} download>{cv.label}</a></li>
-      <li><a href={contact.linkedin}>LinkedIn</a></li>
-    </ul>
+function Three({ heading, items }: { heading: string; items: string[][] }) {
+  return (
+    <section className="three">
+      <h2>{heading}</h2>
+      <dl>{items.map(([name, body]) => <div key={name}><dt>{name}</dt><dd>{body}</dd></div>)}</dl>
+    </section>
   );
+}
+
+/** Written for someone who gives the page less than a minute: one idea per line and one thing to do. */
+export function Services({ lang }: { lang: Lang }) {
+  const { services: t, motion } = content[lang];
+  const call = <a className="call" href={`${contact.whatsapp}?text=${encodeURIComponent(t.message)}`}>{t.ask}</a>;
   return (
     <>
       <Header lang={lang} page="services" />
       <main id="main">
-        <div className="gallery">
+        <div className="gallery brief">
           <div className="form"><Form /></div>
           <div className="words">
             <section className="hero" data-shape="sphere">
               <h1>{t.heading}</h1>
               <p>{t.line}</p>
-              {links}
-              <MotionToggle play={motion.play} pause={motion.pause} />
+              {call}
             </section>
             <section>
-              <h2>{t.scope}</h2>
-              <Projects items={t.items} />
+              {t.items.map((item) => (
+                <article key={item.name} data-shape={item.shape}>
+                  <h2>{item.name}</h2>
+                  <canvas aria-hidden="true" />
+                  <p>{item.body}</p>
+                </article>
+              ))}
             </section>
           </div>
         </div>
-
-        <div className="pair">
-          <section><Terms heading={t.start} items={t.steps} /></section>
-          <section><Terms heading={t.ways} items={t.options} /></section>
-          <section><Jobs heading={t.background} items={experience.items} /></section>
-          <section><Terms heading={t.terms} items={t.promises} /></section>
-        </div>
-
+        <Three heading={t.results} items={t.proof} />
+        <Three heading={t.start} items={t.steps} />
         <section className="contact" id="contact">
           <h2>{t.closing}</h2>
           <div>
-            <p>{t.invite}</p>
-            {links}
+            {call}
+            <p><Link href={`${paths.home[lang]}#work`}>{t.more}</Link></p>
+            <MotionToggle play={motion.play} pause={motion.pause} />
           </div>
         </section>
       </main>
